@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1E293B">
+<meta name="description" content="Répertoire complet d'activités physiques quotidiennes — Circonscription du Maroni">
+<title>30' APQ — Maroni</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased;margin:0;padding:0}
+:root{--f:'Source Sans 3',system-ui,sans-serif;--fd:'Fraunces',Georgia,serif;--bg:#FAFAF8;--hd:#1E293B;--tx:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;--bd:#E5E7EB;--wh:#fff}
+body{font-family:var(--f);background:var(--bg);color:var(--tx);overflow-x:hidden;max-width:560px;margin:0 auto;min-height:100vh;-webkit-tap-highlight-color:transparent}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+header{background:var(--hd);position:sticky;top:0;z-index:100;padding:18px 20px 14px}
+header h1{font-family:var(--fd);font-size:21px;font-weight:700;color:var(--wh);letter-spacing:-.3px;line-height:1}
+header .sub{font-size:9.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:3px}
+header .badge{background:rgba(255,255,255,.1);border-radius:7px;padding:5px 11px;font-size:12px;color:rgba(255,255,255,.65);font-weight:600}
+.hrow{display:flex;align-items:center;justify-content:space-between}
+nav.bc{display:flex;align-items:center;gap:4px;margin-top:10px;flex-wrap:wrap}
+nav.bc .sep{color:rgba(255,255,255,.2);font-size:10px}
+nav.bc button{background:rgba(255,255,255,.06);border:none;border-radius:4px;padding:2px 8px;color:rgba(255,255,255,.45);font-size:11px;font-weight:600;cursor:pointer;font-family:var(--f)}
+nav.bc button.cur{color:#fff}
+main{padding:18px 18px 44px}
+.search{position:relative;margin-bottom:22px}
+.search svg{position:absolute;left:11px;top:11px;color:var(--t4)}
+.search input{border:1.5px solid var(--bd);border-radius:8px;padding:10px 14px 10px 36px;font-size:14px;width:100%;font-family:var(--f);outline:none;background:var(--wh);transition:border-color .2s}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.card{background:var(--wh);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;cursor:pointer;transition:box-shadow .2s,transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.card:hover{box-shadow:0 4px 20px rgba(0,0,0,.07);transform:translateY(-2px)}
+.card:active{transform:scale(.99)}
+.sect-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--t4);margin-bottom:10px}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:4px}
+.back{background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:var(--t3);font-size:13px;font-weight:600;font-family:var(--f);padding:6px 0;margin-bottom:14px}
+.info{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--t3);font-weight:500}
+.detail-box{background:var(--wh);border-radius:12px;padding:18px 20px;border:1px solid var(--bd);margin-bottom:12px}
+.detail-box h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+.detail-box p{font-size:14.5px;line-height:1.7;color:var(--t2)}
+.var-box{border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.anim{animation:fu .3s ease both}
+.list-item{background:var(--wh);border:1px solid var(--bd);border-radius:9px;padding:14px 16px;cursor:pointer;transition:box-shadow .2s,transform .15s;margin-bottom:7px;box-shadow:0 1px 2px rgba(0,0,0,.02)}
+.list-item:hover{box-shadow:0 4px 16px rgba(0,0,0,.06);transform:translateY(-1px)}
+.list-item h3{font-weight:700;font-size:14.5px;color:var(--tx)}
+.list-item .desc{font-size:12.5px;color:var(--t3);margin-top:3px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.time-badge{font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px;white-space:nowrap}
+.cycle-card{border-left:4px solid var(--accent)}
+.cycle-card h2{font-family:var(--fd);font-weight:700;font-size:20px}
+.cycle-card .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.cycle-card .tags span{font-size:10.5px;font-weight:500;background:#F3F4F6;padding:2px 7px;border-radius:4px;color:var(--t3)}
+.source-box{margin-top:20px;padding:14px 16px;border-radius:10px;background:#F9FAFB;border:1px solid var(--bd)}
+.source-box p{font-size:11px;line-height:1.5;color:var(--t4)}
+.install-banner{background:linear-gradient(135deg,#1E293B,#334155);border-radius:12px;padding:16px 18px;margin-bottom:20px;color:var(--wh);cursor:pointer}
+.install-banner:hover{opacity:.95}
+.install-banner h3{font-size:14px;font-weight:700}
+.install-banner p{font-size:12px;opacity:.7;margin-top:4px;line-height:1.4}
+@media(min-width:560px){body{border-left:1px solid var(--bd);border-right:1px solid var(--bd)}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="hrow">
+    <div><h1>30' APQ</h1><div class="sub">Activités Physiques Quotidiennes · Maroni</div></div>
+    <div class="badge" id="total-badge"></div>
+  </div>
+  <nav class="bc" id="bc" style="display:none"></nav>
+</header>
+<main id="app"></main>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+const D=[
+{id:"c1",label:"Cycle 1",sub:"PS — MS — GS",accent:"#C45D3E",al:"#FDF0EC",intro:"Agir dans l'espace, dans la durée et sur les objets. Adapter ses équilibres et ses déplacements.",families:[
+{id:"c1-loc",label:"Se déplacer",tag:"Locomotion",activities:[
+{t:"Le parcours des animaux",m:10,p:"Cour",mt:"Plots, cerceaux",d:"Les élèves se déplacent en imitant des animaux au signal : sauter comme une grenouille, ramper comme un serpent, galoper comme un cheval, marcher comme un crabe.",r:"Changer d'animal au signal. Respecter l'espace des autres.",v:"Enchaîner 2 animaux. Ajouter un parcours avec zones dédiées à chaque animal."},
+{t:"Les déménageurs",m:12,p:"Cour",mt:"Objets variés, 2 zones délimitées",d:"Deux équipes transportent un maximum d'objets d'une zone à l'autre en un temps donné. Les élèves courent, déposent et reviennent.",r:"Un seul objet à la fois. Ne pas lancer. Au signal, on compte.",v:"Imposer le mode de transport (sur la tête, sous le bras). Compter par couleur."},
+{t:"1, 2, 3 soleil",m:8,p:"Cour",mt:"Aucun",d:"Un meneur se retourne et dit « 1, 2, 3, soleil ! ». Les autres avancent quand il a le dos tourné et s'immobilisent quand il se retourne.",r:"Vu en mouvement = retour au départ. Le premier arrivé au mur devient meneur.",v:"Déplacement imposé (cloche-pied, marche arrière, pas de géant)."},
+{t:"Le train des couleurs",m:10,p:"Cour",mt:"Plots de 4 couleurs",d:"Plots aux quatre coins. L'enseignant annonce une couleur, les élèves courent vers le plot. Enchaîner de plus en plus vite.",r:"Bien écouter. Ne pas bousculer.",v:"Deux couleurs (aller-retour). Remplacer par des formes ou nombres."},
+{t:"Le renard dans le poulailler",m:10,p:"Cour",mt:"Cerceaux (refuges)",d:"Un ou deux renards touchent les poules. Les poules se réfugient dans les cerceaux (max 2 par cerceau). Au signal, changer de cerceau.",r:"Max 5 s dans un refuge. Poule touchée = renard.",v:"Réduire les cerceaux. Imposer un mode de déplacement."},
+]},
+{id:"c1-saut",label:"Sauter",tag:"Locomotion",activities:[
+{t:"Saute-cerceau à deux",m:10,p:"Cour",mt:"1 cerceau pour 2",d:"Par deux : un relève le cerceau, le passe par-dessus l'autre et le pose devant. L'autre saute dedans pieds joints. Inverser.",r:"PS : 4 sauts. MS : 6. GS : 8.",v:"Augmenter la distance. Course entre binômes."},
+{t:"La rivière à traverser",m:8,p:"Cour",mt:"Craie ou cordes",d:"Tracer une « rivière » de 50 cm à 1 m. Sauter par-dessus sans tomber dedans. Élargir progressivement.",r:"Pieds joints. Réception genoux fléchis.",v:"Cerceaux au milieu. Sauter en longueur sur tapis."},
+{t:"Le kangourou champion",m:8,p:"Cour",mt:"Plots",d:"3 sauts enchaînés pieds joints. Marquer la distance. Battre son record.",r:"Pas de course d'élan. 3 essais, meilleur retenu.",v:"Contrebas. Enchaîner cloche-pied et pieds joints."},
+]},
+{id:"c1-lanc",label:"Lancer",tag:"Manipulation",activities:[
+{t:"Le bowling des bouteilles",m:10,p:"Cour",mt:"6 bouteilles lestées, balles",d:"Faire rouler une balle pour renverser des bouteilles en triangle à 3-4 m.",r:"Rouler, pas lancer en l'air. 2 essais par passage.",v:"Éloigner la ligne. Ballons de tailles différentes."},
+{t:"Les lanceurs précis",m:10,p:"Cour",mt:"Sacs de graines, cerceaux au sol",d:"Lancer des sacs dans des cerceaux à 2, 3, 4 m. Points selon la distance.",r:"Lancer par-dessous. 3 lancers par passage.",v:"Cibles verticales. Main non dominante."},
+{t:"La croix des couleurs",m:10,p:"Cour",mt:"Craies de couleur",d:"Croix de 5 carrés colorés au sol. Un annonce, l'autre saute dans la case puis revient au centre.",r:"1 point par saut réussi. Après 5, changer.",v:"Séries de 2-3 couleurs. Chiffres ou lettres."},
+{t:"Le relais biathlon",m:12,p:"Cour",mt:"Cerceaux, sacs, plots",d:"Équipes de 4 : courir un tour, lancer 2 sacs dans un cerceau, relais. Pénalité si raté.",r:"Équilibre 5 s sur un pied par lancer raté.",v:"Plus de lancers. Varier la distance."},
+]},
+{id:"c1-coll",label:"Jeux collectifs",tag:"Coopération",activities:[
+{t:"Les queues du diable",m:12,p:"Cour",mt:"Foulards, plots",d:"Chaque élève a un foulard (queue). 2-3 diables attrapent les queues.",r:"Ne pas tenir sa queue. Fin quand 3 élèves restent.",v:"Tout le monde chasseur et proie."},
+{t:"La rivière aux crocodiles",m:10,p:"Cour",mt:"Plots (rivière 3-4 m)",d:"Traverser sans être touché par les crocodiles qui se déplacent latéralement.",r:"Crocodiles dans la rivière. Touché = crocodile.",v:"Réduire la largeur. Ajouter des îles."},
+{t:"Les sorciers",m:12,p:"Cour",mt:"Chasubles",d:"2-3 sorciers pétrifient en touchant. Délivrer en passant sous les bras du pétrifié.",r:"Changer de sorciers toutes les 2 min.",v:"Délivrance par 2 simultanés."},
+{t:"Nourrir les animaux",m:10,p:"Cour",mt:"Coupelles, images, bouchons",d:"Boucle avec animaux. Courir et déposer un bouchon devant chaque animal puis relais.",r:"Sans s'arrêter. Relais main dans la main.",v:"Reconstituer un puzzle. Ordre imposé."},
+]},
+{id:"c1-danse",label:"Danse & Expression",tag:"Expression",activities:[
+{t:"Écoute et danse",m:10,p:"Salle/Cour",mt:"Musique variée",d:"Bouger en rythme. Pause au changement de musique, reprise avec un autre style.",r:"Ne pas s'arrêter pendant la musique.",v:"Gestes imposés. Miroir par 2."},
+{t:"Les statues dansantes",m:8,p:"Salle/Cour",mt:"Musique, tambourin",d:"Danser librement, se figer quand la musique s'arrête. Tenir 5 s.",r:"Postures variées : sur un pied, accroupi, bras levés.",v:"Statue par 2. Thème imposé."},
+{t:"La danse des animaux",m:10,p:"Salle",mt:"Musique",d:"Imiter des animaux avec tout le corps : éléphant lourd, papillon léger, serpent ondulant.",r:"Tout l'espace. Changer au signal.",v:"Enchaîner 2 animaux. Un fait, l'autre devine."},
+{t:"Le chef d'orchestre corporel",m:8,p:"Salle",mt:"Aucun",d:"Un meneur propose des mouvements que le groupe reproduit en rythme. Rotation.",r:"Rester en rythme. Mouvements simples.",v:"3 mouvements de mémoire. Avec musique."},
+]},
+{id:"c1-bien",label:"Bien-être & Respiration",tag:"Retour au calme",activities:[
+{t:"La respiration du ballon",m:5,p:"Classe",mt:"Aucun",d:"Assis, mains sur le ventre. Inspirer par le nez (gonfler), expirer par la bouche (dégonfler).",r:"Inspiration 3 s, expiration 3 s. Yeux fermés.",v:"Plume sur la main. Respiration guidée."},
+{t:"L'arbre qui grandit",m:5,p:"Classe/Cour",mt:"Aucun",d:"Debout, lever les bras en inspirant, redescendre en expirant. Finir sur un pied.",r:"Très lent. Coordonner respiration et mouvement.",v:"Le vent. Par 2. Yeux fermés."},
+{t:"Le chat qui s'étire",m:5,p:"Classe",mt:"Tapis optionnel",d:"À quatre pattes : arrondir le dos en expirant, creuser en inspirant. Lentement.",r:"Synchroniser. 5-8 répétitions.",v:"Posture de l'enfant ensuite. Ronronnement."},
+{t:"La météo intérieure",m:5,p:"Classe",mt:"Aucun",d:"Yeux fermés, décrire sa météo : soleil, nuage, orage, pluie. Puis 3 grandes respirations.",r:"Pas de jugement. Chacun ressent ce qu'il ressent.",v:"Dessiner sa météo. Geste par émotion."},
+{t:"Le papillon qui respire",m:5,p:"Classe",mt:"Aucun",d:"Assis en papillon. Monter genoux en inspirant, descendre en expirant.",r:"Doux. Dos droit. 8-10 battements.",v:"Yeux fermés. Histoire du papillon."},
+{t:"La bougie",m:5,p:"Classe",mt:"Aucun",d:"L'enseignant lève un doigt. L'élève souffle doucement et longuement pour éteindre.",r:"Le plus longtemps possible. 5 fois.",v:"2-3 bougies. Concours du souffle."},
+]},
+{id:"c1-equi",label:"Équilibre",tag:"Locomotion",activities:[
+{t:"Le chemin des funambules",m:10,p:"Cour",mt:"Cordes, bancs, lattes",d:"Marcher sur lignes, cordes ou bancs en maintenant l'équilibre.",r:"Ne pas descendre. Reprendre si chute.",v:"Objet sur la tête. Yeux fermés. Marche arrière."},
+{t:"L'échassier",m:8,p:"Cour",mt:"Seaux retournés ou briques",d:"Se déplacer de support en support sans toucher le sol.",r:"Aide possible. Genoux fléchis.",v:"Espacer. Transporter un objet. Chrono."},
+]},
+]},
+{id:"c2",label:"Cycle 2",sub:"CP — CE1 — CE2",accent:"#2B6CB0",al:"#EBF4FF",intro:"Produire une performance optimale. S'exprimer par une prestation artistique. S'adapter à l'effort.",families:[
+{id:"c2-cour",label:"Courir",tag:"Athlétisme",activities:[
+{t:"Le relais navette",m:12,p:"Cour",mt:"Plots (15m), témoin",d:"Équipes de 4-5. Course aller-retour avec passage du témoin.",r:"Témoin à la main. Derrière la ligne.",v:"Obstacle au milieu. Retour en marche arrière."},
+{t:"Vite, vite !",m:10,p:"Cour",mt:"Coupelles, cerceaux",d:"Relais de vitesse. Le plus de relais en 3 minutes.",r:"Courir dans son couloir.",v:"Mini-haies. Départ au sol."},
+{t:"La course aux points",m:10,p:"Cour",mt:"Plots de couleurs",d:"Au signal, courir le plus loin en 6 s. 10m=1pt, 15m=2, 20m=3. Cumul sur 4.",r:"Battre son record.",v:"Varier le temps. Marche arrière."},
+{t:"La course de durée",m:15,p:"Cour",mt:"Boucle, chrono",d:"Contrat : courir X tours en Y min à allure régulière.",r:"Régularité, pas vitesse. Pas de marche.",v:"Augmenter la durée. Binôme."},
+{t:"La course d'obstacles",m:12,p:"Cour",mt:"Lattes, mini-haies, coupelles",d:"Parcours chronométré. 3 passages, meilleur retenu.",r:"Ne pas renverser. Garder sa vitesse.",v:"Modifier l'ordre. Relais."},
+]},
+{id:"c2-saut",label:"Sauter",tag:"Athlétisme",activities:[
+{t:"Le saut de la grenouille",m:10,p:"Cour",mt:"Zones, décamètre",d:"3 bonds pieds joints. Mesurer et comparer.",r:"Pieds joints. 3 essais. Genoux fléchis.",v:"5 bonds. Cloche-pied. Alterner."},
+{t:"Saute la rivière !",m:8,p:"Cour",mt:"Craie ou cordes",d:"Rivière qu'on élargit. Éliminé si on touche l'eau.",r:"Avec ou sans élan.",v:"Cônes dans la rivière. Cloche-pied."},
+{t:"La corde à sauter",m:10,p:"Cour",mt:"1 corde/élève",d:"Pieds joints, alternés, croisés, en courant. Défis chronométrés.",r:"Tourner les poignets. Pointes des pieds.",v:"Corde à 2. Défis musicaux. Record."},
+{t:"Défions-nous !",m:10,p:"Cour",mt:"Plots, cerceaux, bancs",d:"Ateliers : loin, haut, contrebas, multi-bonds. Rotation 3 min.",r:"Sécurité. Réception amortie.",v:"Créer son défi. Combiner sauts et courses."},
+]},
+{id:"c2-lanc",label:"Lancer",tag:"Athlétisme",activities:[
+{t:"Le lancer de précision",m:10,p:"Cour",mt:"Balles, cerceaux",d:"Cibles à 3, 5, 7 m. Points selon distance et précision.",r:"Derrière la ligne. Alterner bras. 5 lancers.",v:"Cibles verticales. En mouvement."},
+{t:"Vortex / Lancer loin",m:12,p:"Cour",mt:"Vortex, zones marquées",d:"Couloir. Vert 5m=1, bleu 8m=2, rouge 12m+=3.",r:"Élan 3 pas. Dans le couloir. 3 essais.",v:"Varier les objets. En rotation."},
+{t:"Dans le mille !",m:10,p:"Cour",mt:"Balles, cible murale",d:"Cible au mur (3 cercles). Centre=3, milieu=2, ext=1. 5 balles.",r:"4-5 m. Bras cassé.",v:"Éloigner. Cibles multiples."},
+{t:"Le biathlon",m:15,p:"Cour",mt:"Plots, balles, cerceaux",d:"Course + lancer. 1 tour puis 2 lancers. Raté = pénalité.",r:"Enchaîner. Viser calmement.",v:"Augmenter distance. Réduire cibles. Relais."},
+{t:"Le jeu de pétanque",m:10,p:"Cour",mt:"Balles lestées, cochonnet",d:"Par 2 : lancer près du cochonnet à 5-6 m. Plus proche marque.",r:"Par-dessous. Derrière la ligne.",v:"Varier distance. 3 vs 3. Obstacles."},
+]},
+{id:"c2-coll",label:"Jeux collectifs",tag:"Coopération",activities:[
+{t:"La balle au capitaine",m:15,p:"Cour",mt:"Ballon mousse, chasubles",d:"2 équipes. Passes vers le capitaine dans sa zone. Il ne bouge pas.",r:"Pas de marche. Pas de contact. Tombé = changement.",v:"2 capitaines. Zone plus petite. 3 s max."},
+{t:"L'horloge",m:10,p:"Cour",mt:"1 ballon, plots",d:"Cercle fait des passes en comptant. L'autre court en relais. Comparer.",r:"Tombé = recommencer. Tour complet.",v:"Passes rebond. 2 tours."},
+{t:"Poules, renards, vipères",m:12,p:"Cour",mt:"3 couleurs chasubles",d:"Poules>vipères, vipères>renards, renards>poules. Touché = prisonnier.",r:"Délivrance par coéquipier.",v:"Réduire terrain. Ajouter un docteur."},
+{t:"Béret-ballon",m:10,p:"Cour",mt:"1 ballon, cerceaux",d:"2 équipes numérotées. Appel : courir récupérer le ballon et ramener.",r:"Pas de contact. Premier marque.",v:"2 numéros. Dribble obligatoire."},
+{t:"Ballon-château",m:12,p:"Cour",mt:"Ballons mousse, quilles",d:"2 équipes protègent leurs quilles et attaquent celles de l'adversaire.",r:"Par-dessous ou 2 mains. Pas de franchissement.",v:"Plusieurs châteaux. Un gardien."},
+{t:"La passe à 5",m:10,p:"Cour",mt:"Ballon, chasubles",d:"5 passes consécutives = 1 point.",r:"Pas de marche. Pas d'arrachage. Tombé = changement.",v:"10 passes. Passe à tous."},
+]},
+{id:"c2-danse",label:"Danse & Cirque",tag:"Expression",activities:[
+{t:"Le banc de poissons",m:10,p:"Salle",mt:"Musique aquatique",d:"Banc de poissons suit le leader. Rotation 30 s.",r:"Rester groupés. Mouvements fluides.",v:"Requin disperseur. 2 bancs croisés."},
+{t:"Le cercle de danse",m:10,p:"Salle/Cour",mt:"Musique variée",d:"En cercle, chaque élève propose 4 temps au centre que tous reproduisent.",r:"Tous passent. Pas de moquerie.",v:"Par 2 au centre. Thème imposé."},
+{t:"Le jeu du miroir",m:8,p:"Salle",mt:"Musique douce",d:"Par 2 face à face. Meneur + miroir. Lent et simultané.",r:"Fluides. Changer 1min30.",v:"Miroir inverse. Sans musique."},
+{t:"Le ruban fou",m:10,p:"Salle",mt:"Rubans ou bandes de tissu",d:"Spirales, serpentins, cercles, vagues. Créer 4 figures.",r:"Ruban en mouvement. Occuper l'espace.",v:"Par 2 miroir. Chorégraphie groupe."},
+{t:"Jongle, jongle !",m:10,p:"Cour/Salle",mt:"Foulards, balles",d:"1 foulard, puis 2, puis essayer avec des balles.",r:"Foulards d'abord. Hauteur yeux.",v:"En marchant. Par 2. Spectacle."},
+{t:"Écoute et bouge",m:10,p:"Salle/Classe",mt:"Musiques variées",d:"Adapter ses mouvements : lent, rapide, lourd, léger.",r:"Tout l'espace. Écouter les changements.",v:"Figer à l'arrêt. Chorégraphie."},
+]},
+{id:"c2-bien",label:"Yoga & Respiration",tag:"Bien-être",activities:[
+{t:"Salutation au soleil simplifiée",m:8,p:"Classe/Salle",mt:"Tapis",d:"Debout bras levés → pencher → mains sol → planche → cobra → chien → remonter → debout.",r:"1 respiration par posture. 3 fois.",v:"Ajouter des postures. Histoire guidée."},
+{t:"La respiration carrée",m:5,p:"Classe",mt:"Aucun",d:"Inspirer 4 s → retenir 4 s → expirer 4 s → retenir 4 s. Dessiner un carré dans l'air.",r:"Dos droit. Yeux fermés. 4-6 cycles.",v:"Triangle. Augmenter à 5 s."},
+{t:"Les postures d'animaux",m:10,p:"Salle/Classe",mt:"Images, tapis",d:"Chat, chien tête en bas, cobra, grenouille, papillon, aigle, flamant.",r:"5 respirations par posture. Transitions lentes.",v:"Histoire avec les animaux. Deviner."},
+{t:"La relaxation guidée",m:8,p:"Classe",mt:"Musique douce",d:"Contracter pieds, relâcher… jambes… ventre… mains… épaules… visage.",r:"Position confortable. Silence.",v:"Visualisation. Balle de respiration."},
+{t:"Le souffle du dragon",m:5,p:"Classe",mt:"Aucun",d:"Debout, inspirer bras levés, expirer fortement en se penchant.",r:"Puissant et sonore. 5-8 fois.",v:"Intensité variable. Bruit « haaa ! »."},
+{t:"L'arbre enraciné",m:5,p:"Classe/Cour",mt:"Aucun",d:"Sur un pied, l'autre sur cheville, bras levés. 15-30 s chaque côté.",r:"Fixer un point. Respirer.",v:"Yeux fermés. Se balancer. Par 2."},
+]},
+{id:"c2-gym",label:"Équilibre & Gym",tag:"Gymnastique",activities:[
+{t:"Les figures imposées",m:10,p:"Salle",mt:"Tapis, fiches",d:"Planche, chandelle, pont, roulade. Par 2 : un fait, un valide.",r:"Surface souple. Tenir 3 s.",v:"Enchaînement. Nouvelles figures."},
+{t:"Le parcours gymnique",m:15,p:"Salle",mt:"Bancs, tapis, cordes",d:"Roulade → banc → saut contrebas → quadrupédie.",r:"Un par atelier. Pare à la roulade.",v:"Chrono. Qualité > vitesse."},
+{t:"Les acrobates sur une ligne",m:10,p:"Salle/Cour",mt:"Ligne au sol",d:"Demi-pointes, talon-pointe, reculons, pas chassés, accroupi.",r:"Ne pas sortir. Enchaîner.",v:"Ligne courbe. Yeux bandés + guide."},
+]},
+{id:"c2-pause",label:"Pauses actives",tag:"En classe",activities:[
+{t:"Le calcul mouvementé",m:8,p:"Classe",mt:"Aucun",d:"Pair = sauts, impair = flexions, multiple de 5 = tourner.",r:"À côté de sa chaise. Max 10.",v:"Tables. Conjugaison. Anglais."},
+{t:"Jacques a dit sportif",m:8,p:"Classe",mt:"Aucun",d:"« Jacques a dit 5 flexions ». Sans « Jacques a dit » = immobile.",r:"Celui qui se trompe s'assoit.",v:"Élève = Jacques. Postures yoga."},
+{t:"Le morpion sportif",m:10,p:"Cour/Classe",mt:"Cerceaux 3×3",d:"2 équipes au morpion. Courir et placer sa coupelle.",r:"Un à la fois.",v:"Grille 4×4. Défi physique avant."},
+{t:"Les cartes à bouger",m:10,p:"Classe",mt:"Cartes illustrées",d:"Tirer une carte (exercice + répétitions). Enchaîner 5-8 cartes.",r:"Bien réaliser chaque mouvement.",v:"Créer ses cartes. Tirer au dé."},
+{t:"La chaise invisible",m:5,p:"Classe",mt:"Mur",d:"Dos au mur, position assise. Tenir le plus longtemps. Record.",r:"Dos plaqué. Genoux 90°.",v:"Extensions bras. Par 2. Concours."},
+]},
+{id:"c2-orient",label:"Orientation",tag:"Pleine nature",activities:[
+{t:"Le damier d'orientation",m:12,p:"Cour",mt:"Grille 5×5, cartes",d:"Symboles dans les cases. Se rendre aux bonnes cases en mémorisant.",r:"Ne pas parler. Mémoriser.",v:"Grille plus grande. Par 2."},
+{t:"La course aux balises",m:15,p:"Cour/Abords",mt:"Balises, plan, crayons",d:"Par 2-3, retrouver les balises avec le plan. Reporter les codes.",r:"Dans la zone. Ne pas déplacer. 10 min.",v:"Ordre imposé. Indices. Énigmes."},
+]},
+]},
+{id:"c3",label:"Cycle 3",sub:"CM1 — CM2 — 6e",accent:"#2F855A",al:"#F0FFF4",intro:"Réaliser des efforts et enchaîner des actions motrices. Respecter les règles et exercer des responsabilités.",families:[
+{id:"c3-athle",label:"Athlétisme",tag:"Performance",activities:[
+{t:"Le multi-bond",m:12,p:"Cour",mt:"Zone de saut, décamètre",d:"5 bonds enchaînés le plus loin possible.",r:"Derrière la ligne. Sans arrêt. 3 essais.",v:"3 ou 7 bonds. Alterner pieds."},
+{t:"Le relais 4×30m",m:15,p:"Cour",mt:"Plots, témoins, chrono",d:"Équipes de 4. Transmission dans une zone de 10m.",r:"Main tendue, paume en haut.",v:"4×20m, 4×40m. Virage."},
+{t:"La course contrat",m:15,p:"Cour",mt:"Boucle, chrono, fiches",d:"Contrat distance/temps. Objectif : régularité.",r:"Pas de marche.",v:"8-12 min. Binôme. Meneur."},
+{t:"Lancer de vortex",m:12,p:"Cour",mt:"Vortex, zones",d:"Lancer loin avec élan dans un couloir.",r:"3 essais.",v:"Précision. Main non dominante."},
+{t:"Le triathlon 30 min",m:15,p:"Cour",mt:"Plots, sacs, corde",d:"3 × 5 min : endurance, lancers, corde à sauter.",r:"Enchaîner sans pause.",v:"Modifier épreuves. Relais."},
+]},
+{id:"c3-coll",label:"Jeux collectifs",tag:"Coopération",activities:[
+{t:"L'ultimate simplifié",m:15,p:"Cour",mt:"Frisbee, chasubles",d:"Progression par passes vers la zone d'en-but. Porteur immobile.",r:"Pas de contact. Comptage 5 s. Tombé = changement.",v:"2 frisbees. Joker neutre."},
+{t:"La passe à 10",m:10,p:"Cour",mt:"Ballon, chasubles",d:"10 passes sans interception = 1 point.",r:"Pas de marche. Tombé = 0.",v:"15 passes. À tous. Rebond."},
+{t:"Le béret amélioré",m:12,p:"Cour",mt:"Ballon, plots, chasubles",d:"2 équipes numérotées + consigne de déplacement.",r:"Pas de contact. Varier.",v:"Calcul pour le numéro. Dribble."},
+{t:"Balle aux prisonniers évoluée",m:12,p:"Cour",mt:"2-3 ballons mousse",d:"Toucher pour emprisonner. Libérer par passe attrapée.",r:"Sous épaules. Attrapé = tireur éliminé.",v:"Prison derrière. Rôles spéciaux."},
+{t:"Le jeu des 4 coins",m:10,p:"Cour",mt:"4 plots",d:"4 aux coins, 1 au centre. Changer au signal. Le centre prend un coin.",r:"Obligation de changer. Pas de retour.",v:"5 coins, 2 au centre."},
+]},
+{id:"c3-danse",label:"Danse & Expression",tag:"Expression",activities:[
+{t:"La phrase dansée",m:15,p:"Salle",mt:"Musique variée",d:"Par 3-4 : 8 temps avec déplacement, figure au sol, saut, position finale.",r:"Synchronisation. Début/fin clairs.",v:"Thème imposé. Combiner 2 groupes."},
+{t:"Le flash mob",m:15,p:"Salle/Cour",mt:"Musique, enceinte",d:"Chorégraphie collective de 32 temps. Par groupes puis ensemble.",r:"Simples et répétitifs. Écouter.",v:"Chaque groupe ajoute 8 temps. Costumes."},
+{t:"Le mime collectif",m:10,p:"Salle/Classe",mt:"Cartes situations",d:"Par 4-5, mimer. Les autres devinent.",r:"Pas de parole. 2 min max.",v:"Chaîne d'actions. 2 cartes. Fond sonore."},
+{t:"Le cercle rythmique",m:10,p:"Cour/Salle",mt:"Aucun",d:"Rythme corporel collectif : clap, cuisse, pied, doigts. Le rythme tourne.",r:"Écouter et reproduire.",v:"Mouvements. Canon. Accélérer."},
+{t:"Danses du monde",m:15,p:"Salle",mt:"Musiques du monde",d:"Samba, dabke, capoeira, danse africaine, scottish simplifiés.",r:"Respecter le rythme. Culture.",v:"Fusion. Événement. Projet géo."},
+]},
+{id:"c3-bien",label:"Yoga & Bien-être",tag:"Bien-être",activities:[
+{t:"Salutation complète",m:10,p:"Salle/Classe",mt:"Tapis",d:"Tadasana → Uttanasana → Planche → Chaturanga → Cobra → Chien → retour. 1 respiration = 1 mouvement.",r:"3-5 enchaînements.",v:"Guerrier I et II. Yeux fermés."},
+{t:"Cohérence cardiaque",m:5,p:"Classe",mt:"Minuteur",d:"Inspirer 5 s, expirer 5 s, pendant 5 min.",r:"Assis, dos droit. Nez. Yeux fermés.",v:"Inspirer 4, expirer 6. 3 fois/jour."},
+{t:"Le scan corporel",m:8,p:"Classe",mt:"Musique douce",d:"Attention à chaque partie du corps. Contracter 5 s puis relâcher.",r:"Silence. Suivre la voix.",v:"Scanner rapide. Zones tension. Visualisation."},
+{t:"Les 5 sens pleine conscience",m:8,p:"Classe/Ext.",mt:"Aucun",d:"5 choses vues, 4 touchées, 3 entendues, 2 senties, 1 goûtée.",r:"Prendre son temps.",v:"Extérieur. Yeux bandés. Journal."},
+{t:"Le guerrier et l'arbre",m:8,p:"Classe/Salle",mt:"Aucun",d:"Guerrier I, II, III + arbre, flamant. 3 respirations chaque côté.",r:"Regard fixe. Transitions lentes.",v:"Enchaînement libre. Par 2. Yeux fermés."},
+{t:"Respiration arc-en-ciel",m:5,p:"Classe",mt:"Aucun",d:"Lever bras en arc en inspirant, descendre de l'autre côté en expirant.",r:"Fluide. 5-8 arcs.",v:"Assis. Couleur par arc. Face à face."},
+]},
+{id:"c3-renfo",label:"Renforcement",tag:"Condition physique",activities:[
+{t:"Circuit training",m:15,p:"Cour",mt:"Plots, chrono",d:"6 ateliers × 1 min + 30 s récup. 2 tours.",r:"Maximum 1 min. Transition rapide.",v:"Modifier exercices. Par 2. Musique."},
+{t:"Défi Tabata",m:8,p:"Classe/Cour",mt:"Chrono",d:"20 s effort + 10 s repos × 8.",r:"Max effort. Adapter intensité.",v:"Par équipes. Chaque élève choisit."},
+{t:"Défi gainage",m:5,p:"Classe",mt:"Tapis optionnel",d:"Planche sur avant-bras. Record individuel et collectif.",r:"Corps aligné. Respirer.",v:"Latéral. Dynamique. Par 2."},
+{t:"Les marelles sportives",m:10,p:"Cour",mt:"Marelles au sol",d:"Consignes variées : pieds joints, cloche-pied, demi-tour, enchaîner 2.",r:"Pas sur les lignes. Fluidement.",v:"À l'envers. Avec calculs."},
+]},
+{id:"c3-orient",label:"Orientation",tag:"Pleine nature",activities:[
+{t:"Le parcours photo",m:15,p:"Cour/École",mt:"Photos, plan, feuille réponse",d:"Retrouver les lieux photographiés et positionner sur le plan. Par 2.",r:"1 pt par position correcte. 12 min.",v:"Photos par les élèves. Indices."},
+{t:"La course aux balises",m:15,p:"Cour/Abords",mt:"15 balises, plan, crayons",d:"Par 2-3, retrouver les balises avec le plan. Reporter les codes.",r:"Dans la zone. 10 min.",v:"Étoile. Énigmes. Points différenciés."},
+]},
+{id:"c3-corde",label:"Corde à sauter",tag:"Coordination",activities:[
+{t:"Figures progressives",m:10,p:"Cour",mt:"1 corde/élève",d:"Pieds joints → alternés → croisés → double → courant → reculons.",r:"10 sauts consécutifs = niveau validé.",v:"Chrono. Par 2. Enchaînement 30 s."},
+{t:"Grande corde collective",m:12,p:"Cour",mt:"1 grande corde, 2 tourneurs",d:"Entrer un par un, 5 sauts, sortir. Puis à 2, à 3...",r:"Entrer côté descente. Centre.",v:"En courant. Compter à 20. Réciter."},
+]},
+]}
+];
+
+// ═══════════════════════════════════════════════
+// STATE & RENDER ENGINE
+// ═══════════════════════════════════════════════
+let state = { v:"home", ci:null, fi:null, ai:null, q:"" };
+const $=s=>document.querySelector(s);
+const total=D.reduce((s,c)=>s+c.families.reduce((ss,f)=>ss+f.activities.length,0),0);
+
+function getCy(){return D.find(c=>c.id===state.ci)}
+function getFm(){return getCy()?.families.find(f=>f.id===state.fi)}
+function getAc(){return getFm()?.activities[state.ai]}
+
+function go(v,ci,fi,ai){
+  state={v,ci:ci??state.ci,fi:fi??state.fi,ai:ai??state.ai,q:""};
+  render();
+  $("#app").scrollTo?.({top:0});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+function render(){
+  const cy=getCy(), fm=getFm(), ac=getAc();
+  const col=cy?.accent||"#374151";
+  document.querySelector("header").style.borderBottom=`3px solid ${col}`;
+  document.documentElement.style.setProperty('--accent',col);
+  $("#total-badge").textContent=total+" activités";
+
+  // Breadcrumb
+  const bc=$("#bc");
+  if(state.v==="home"){bc.style.display="none";}
+  else{
+    bc.style.display="flex";
+    let h='<button onclick="go(\'home\')">Accueil</button>';
+    if(cy&&state.v!=="home") h+=`<span class="sep">/</span><button onclick="go('cycle','${cy.id}')">${esc(cy.label)}</button>`;
+    if(fm&&(state.v==="list"||state.v==="detail")) h+=`<span class="sep">/</span><button class="cur" onclick="go('list','${cy.id}','${fm.id}')">${esc(fm.label)}</button>`;
+    bc.innerHTML=h;
+  }
+
+  // Content
+  const app=$("#app");
+
+  if(state.v==="home"){
+    let h=`<div class="anim">
+      <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="qi" placeholder="Rechercher une activité, du matériel..." oninput="doSearch(this.value)"></div>
+      <div id="sr"></div>
+      <div id="home-content">
+      <div class="card" style="margin-bottom:22px;cursor:default">
+        <p style="font-size:13.5px;line-height:1.7;color:var(--t2)"><strong style="color:var(--tx)">Répertoire complet d'activités physiques quotidiennes</strong> pour les écoles de la Circonscription du Maroni. Fonctionne hors connexion.</p>
+      </div>
+      <div class="sect-label">Sélectionnez un cycle</div>`;
+    D.forEach((c,ci)=>{
+      const n=c.families.reduce((s,f)=>s+f.activities.length,0);
+      h+=`<div class="card cycle-card anim" style="--accent:${c.accent};border-left-color:${c.accent};margin-bottom:12px;animation-delay:${ci*.05}s" onclick="go('cycle','${c.id}')">
+        <div class="hrow" style="align-items:flex-start"><div>
+          <h2>${esc(c.label)}</h2><div style="font-size:13px;color:var(--t3);font-weight:500">${esc(c.sub)}</div>
+        </div><div style="background:${c.al};color:${c.accent};border-radius:6px;padding:4px 11px;font-size:13px;font-weight:700">${n}</div></div>
+        <p style="margin:8px 0 10px;font-size:12.5px;line-height:1.5;color:var(--t3)">${esc(c.intro)}</p>
+        <div class="tags">${c.families.map(f=>`<span>${esc(f.label)}</span>`).join('')}</div>
+      </div>`;
+    });
+    h+=`<div class="source-box"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--t4);margin-bottom:5px">Sources</div>
+    <p>Eduscol · Ac. Paris (Pierotti & Sarfati) · Ac. Créteil · EPS Tarn · AEFE · USEP · Fédérations sportives · Réseau Canopé · Génération 2024</p></div>
+    </div></div>`;
+    app.innerHTML=h;
+  }
+
+  else if(state.v==="cycle"&&cy){
+    let h=`<div class="anim">
+    <button class="back" onclick="go('home')"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tous les cycles</button>
+    <div style="background:${cy.accent};border-radius:14px;padding:20px 22px;margin-bottom:22px;color:#fff">
+      <div style="font-family:var(--fd);font-weight:700;font-size:23px">${esc(cy.label)}</div>
+      <div style="font-size:13.5px;opacity:.75;margin-top:3px;font-weight:500">${esc(cy.sub)}</div>
+      <p style="margin:8px 0 0;font-size:12.5px;line-height:1.6;opacity:.8">${esc(cy.intro)}</p>
+    </div>
+    <div class="sect-label">${cy.families.length} familles</div>`;
+    cy.families.forEach((f,fi)=>{
+      h+=`<div class="card anim" style="margin-bottom:9px;padding:16px 18px;border-radius:11px;animation-delay:${fi*.03}s" onclick="go('list','${cy.id}','${f.id}')">
+        <div class="hrow"><div><div style="font-weight:700;font-size:15.5px">${esc(f.label)}</div>
+        <div style="margin-top:4px"><span class="tag" style="background:${cy.accent}14;color:${cy.accent}">${esc(f.tag)}</span></div></div>
+        <div style="background:${cy.al};color:${cy.accent};border-radius:6px;padding:4px 10px;font-size:13px;font-weight:700">${f.activities.length}</div></div>
+      </div>`;
+    });
+    h+='</div>';
+    app.innerHTML=h;
+  }
+
+  else if(state.v==="list"&&fm){
+    let h=`<div class="anim">
+    <button class="back" onclick="go('cycle','${cy.id}')"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(cy.label)}</button>
+    <div style="margin-bottom:18px">
+      <span class="tag" style="background:${col}14;color:${col}">${esc(fm.tag)}</span>
+      <h2 style="font-family:var(--fd);font-size:22px;font-weight:700;margin:7px 0 3px">${esc(fm.label)}</h2>
+      <p style="font-size:12.5px;color:var(--t3)">${fm.activities.length} activités · ${esc(cy.label)}</p>
+    </div>`;
+    fm.activities.forEach((a,ai)=>{
+      h+=`<div class="list-item anim" style="animation-delay:${ai*.025}s" onclick="go('detail','${cy.id}','${fm.id}',${ai})">
+        <div class="hrow" style="align-items:flex-start"><div style="flex:1;min-width:0">
+          <h3>${esc(a.t)}</h3><div class="desc">${esc(a.d)}</div>
+        </div><div style="margin-left:12px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+          <span class="time-badge" style="color:${col};background:${col}12">${a.m}'</span>
+          <span style="font-size:10.5px;color:var(--t4)">${esc(a.p)}</span>
+        </div></div></div>`;
+    });
+    h+='</div>';
+    app.innerHTML=h;
+  }
+
+  else if(state.v==="detail"&&ac){
+    let h=`<div class="anim">
+    <button class="back" onclick="go('list','${cy.id}','${fm.id}')"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Retour</button>
+    <h2 style="font-family:var(--fd);font-size:24px;font-weight:700;margin:0 0 10px;line-height:1.2">${esc(ac.t)}</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px">
+      <span class="info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>${ac.m} min</span>
+      <span class="info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc(ac.p)}</span>
+    </div>`;
+    [["Matériel",ac.mt],["Description",ac.d],["Règles & Consignes",ac.r]].forEach(([l,v])=>{
+      h+=`<div class="detail-box"><h4 style="color:${col}">${l}</h4><p>${esc(v)}</p></div>`;
+    });
+    h+=`<div class="var-box" style="background:${col}08;border:1px dashed ${col}40">
+      <h4 style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:${col};margin-bottom:7px">Variantes & Prolongements</h4>
+      <p style="font-size:14.5px;line-height:1.7;color:var(--t2)">${esc(ac.v)}</p>
+    </div></div>`;
+    app.innerHTML=h;
+  }
+}
+
+function doSearch(val){
+  state.q=val;
+  const sr=$("#sr"), hc=$("#home-content");
+  if(!val||val.length<2){sr.innerHTML="";hc.style.display="";return;}
+  hc.style.display="none";
+  const lq=val.toLowerCase();
+  const res=[];
+  D.forEach(c=>c.families.forEach(f=>f.activities.forEach((a,i)=>{
+    if([a.t,a.d,a.mt,f.label].some(s=>s.toLowerCase().includes(lq)))
+      res.push({...a,ci:c.id,cl:c.label,fi:f.id,fl:f.label,ai:i,col:c.accent});
+  })));
+  let h=`<div style="font-size:12px;font-weight:600;color:var(--t3);margin-bottom:8px">${res.length} résultat${res.length!==1?'s':''}</div>`;
+  res.slice(0,25).forEach(r=>{
+    h+=`<div class="list-item" onclick="go('detail','${r.ci}','${r.fi}',${r.ai});$('#qi').value=''">
+      <div style="font-weight:600;font-size:14px">${esc(r.t)}</div>
+      <div style="font-size:11.5px;color:var(--t4);margin-top:2px">${esc(r.cl)} · ${esc(r.fl)} · ${r.m} min</div></div>`;
+  });
+  if(!res.length) h+=`<div style="color:var(--t4);font-size:14px;padding:16px 0;text-align:center">Aucun résultat</div>`;
+  sr.innerHTML=h;
+}
+
+// PWA Install
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+
+// Service Worker for offline
+// Register Service Worker for offline
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').then(r => console.log('SW registered')).catch(e => console.log('SW error', e));
+}
+
+// Handle back button
+window.addEventListener('popstate',()=>{
+  if(state.v==="detail") go('list',state.ci,state.fi);
+  else if(state.v==="list") go('cycle',state.ci);
+  else if(state.v==="cycle") go('home');
+});
+
+// Push state on navigation
+const _go=go;
+go=function(v,ci,fi,ai){
+  _go(v,ci,fi,ai);
+  if(v!=="home") history.pushState({v,ci,fi,ai},'');
+};
+
+// Init
+render();
+</script>
+</body>
+</html>
