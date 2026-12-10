@@ -110,7 +110,9 @@ main{padding:18px 16px 60px;min-height:70vh}
 .act .th svg{width:100%;height:100%;display:block}
 .act .tx{flex:1;min-width:0}
 .act h4{font-size:15px;font-weight:700;line-height:1.25}
-.act .meta{display:flex;gap:10px;margin-top:5px;font-size:12px;color:var(--encre3);font-weight:600}
+.act .meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:5px;font-size:12px;color:var(--encre3);font-weight:600}
+.act .tick{width:40px;height:40px;flex-shrink:0;border-radius:50%;border:1.5px solid var(--ligne);background:var(--sable);color:#C8C0B2;display:flex;align-items:center;justify-content:center;padding:0}
+.act .tick.on{background:var(--canopee);border-color:var(--canopee);color:#fff}
 .act .meta b{color:var(--acc)}
 
 /* ---------- Fiche ---------- */
@@ -144,6 +146,65 @@ main{padding:18px 16px 60px;min-height:70vh}
 .tabs button{flex:1;border:none;background:none;padding:9px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--encre2)}
 .tabs button.on{background:var(--papier);color:var(--foret);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 
+/* ---------- Suivi ---------- */
+.sv .dbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;border:1.5px dashed var(--acc);background:none;color:var(--acc);border-radius:14px;padding:13px;font-size:14.5px;font-weight:700;line-height:1.2}
+.sv .dbtn.on{background:var(--canopee);border:1.5px solid var(--canopee);color:#fff}
+.sv .rate{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:13px;border-top:1px solid var(--ligne)}
+.sv .rate .l{font-size:13.5px;font-weight:600;color:var(--encre2)}
+.sv .hist{font-size:12.5px;color:var(--encre3);font-weight:600;margin-top:11px;line-height:1.5}
+.sv .hist b{color:var(--encre2)}
+.sv .hist a{color:var(--acc);text-decoration:underline}
+.stars{display:inline-flex;gap:3px;align-items:center;flex-shrink:0}
+.stars svg{fill:#DBD2C1}
+.stars svg.f{fill:var(--toucan)}
+.stars.ed{gap:5px}
+.stars.ed svg{cursor:pointer}
+.act .meta .ok{color:var(--canopee);display:inline-flex;align-items:center;gap:3px}
+.act .meta .ok svg{width:13px;height:13px;stroke-width:3.2}
+.act .meta .stars svg{width:11px;height:11px}
+
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.kpi div{background:var(--papier);border:1px solid var(--ligne);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--fd);font-size:29px;font-weight:700;color:var(--acc);line-height:1}
+.kpi span{font-size:11.5px;font-weight:600;color:var(--encre3)}
+.cls{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.cls label{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--encre3)}
+.cls input{border:1.5px solid var(--ligne);background:var(--papier);border-radius:12px;padding:11px 13px;font-size:15px;font-family:var(--f);color:var(--encre);outline:none}
+.cls input:focus{border-color:var(--fleuve);box-shadow:0 0 0 4px rgba(44,122,120,.12)}
+table.sv2{width:100%;border-collapse:collapse;background:var(--papier);border:1px solid var(--ligne);border-radius:16px;overflow:hidden;font-size:13.5px}
+table.sv2 th{background:var(--sable2);text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:9px 10px;color:var(--encre2);font-weight:700}
+table.sv2 td{padding:9px 10px;border-top:1px solid var(--ligne);vertical-align:top}
+table.sv2 td.d{white-space:nowrap;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+table.sv2 td small{display:block;color:var(--encre3);font-size:11.5px;font-weight:600;margin-top:2px}
+table.sv2 td.n{text-align:right;white-space:nowrap}
+.xbtn{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 9px}
+.xbtn .btn{justify-content:center;text-align:center}
+.xbtn .btn-ghost{background:var(--papier);border:1.5px solid var(--ligne)}
+.sign{display:none}
+.lnk{background:none;border:none;color:var(--encre3);font-size:12.5px;font-weight:600;text-decoration:underline;padding:6px 2px}
+.lnk.dgr{color:var(--laterite)}
+.prt{display:none}
+
+@media print{
+  header,.toast,.noprint{display:none!important}
+  html,body{background:#fff}
+  body{max-width:none}
+  main{padding:0;min-height:0}
+  .prt{display:block;margin-bottom:12px;border-bottom:2px solid #1D3B2C;padding-bottom:8px}
+  .prt h1{font-family:var(--fd);font-size:22px;font-weight:700;color:#1D3B2C;line-height:1.1}
+  .prt p{font-size:11px;color:#57524A;margin-top:5px}
+  .kpi{grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #E2D8C5}
+  .kpi div{border:none;border-right:1px solid #E2D8C5;border-radius:0;padding:8px 10px}
+  .kpi b{font-size:18px;color:#1D3B2C}
+  table.sv2{border-radius:0;font-size:10.5px}
+  table.sv2 th{background:#EADFCB}
+  table.sv2 td{padding:5px 7px}
+  tr,.kpi{break-inside:avoid}
+  thead{display:table-header-group}
+  .sign{display:flex;justify-content:space-between;gap:30px;margin-top:22px;font-size:10.5px;color:#57524A;break-inside:avoid}
+  .sign div{flex:1}
+  .sign b{display:block;font-weight:600;border-bottom:1px dotted #8A8378;padding-bottom:26px;margin-bottom:3px}
+}
 .toast{visibility:hidden;position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);background:var(--foret);color:#fff;padding:12px 18px;border-radius:14px;font-size:13.5px;font-weight:600;z-index:99;transition:transform .3s;box-shadow:0 10px 30px -8px rgba(0,0,0,.4);max-width:90%}
 .toast.on{visibility:visible;transform:translateX(-50%) translateY(0)}
 .empty{text-align:center;color:var(--encre3);padding:30px 0;font-size:14px}
@@ -358,15 +419,31 @@ const bul=s=>{const parts=String(s).split(/\.\s+(?=[A-ZÀ-ÖÉÈ«0-9])/).map(x=
 function setAcc(cid){const c=CYCOL[cid]||['#1D3B2C','#E6EEE2'];document.documentElement.style.setProperty('--acc',c[0]);document.documentElement.style.setProperty('--accl',c[1]);}
 function crumbs(list){$('#crumbs').innerHTML=list.map(([l,h])=>`<a href="${h}">${ESC(l)}</a>`).join('');$('#back').classList.toggle('on',list.length>0);}
 
+/* ---------- Suivi de l'enseignant (stocké sur son appareil) ---------- */
+const SKEY='apq.suivi.v1', CKEY='apq.classe.v1';
+let SUIVI={}; try{SUIVI=JSON.parse(localStorage.getItem(SKEY))||{}}catch(e){SUIVI={}}
+const sSave=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SUIVI))}catch(e){toast('Enregistrement impossible sur cet appareil')}};
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>iso(new Date());
+const dayBack=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d);};
+const dfr=s=>{const p=String(s).split('-');return p[2]+'/'+p[1]+'/'+p[0];};
+const kOf=(fid,i)=>fid+'#'+i;
+const sGet=(fid,i)=>SUIVI[kOf(fid,i)]||{d:[],n:0};
+const sPut=(fid,i,o)=>{const k=kOf(fid,i); if(!o.d.length&&!o.n)delete SUIVI[k]; else SUIVI[k]={d:o.d,n:o.n}; sSave();};
+const nSeances=()=>Object.keys(SUIVI).reduce((s,k)=>s+(SUIVI[k].d||[]).length,0);
+const STARP='M12 2.4l2.95 5.98 6.6.96-4.77 4.65 1.12 6.57L12 17.44l-5.9 3.12 1.12-6.57L2.45 9.34l6.6-.96z';
+const stars=(n,sz,act)=>`<span class="stars${act?' ed':''}">${[1,2,3,4,5].map(k=>`<svg ${act?`data-n="${k}" `:''}width="${sz}" height="${sz}" viewBox="0 0 24 24" class="${k<=n?'f':''}"><path d="${STARP}"/></svg>`).join('')}</span>`;
+const CHK='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+
 function home(){
   setAcc(); crumbs([]);
-  const nf=CYCLES.reduce((s,c)=>s+c.familles.length,0);
+  const nf=CYCLES.reduce((s,c)=>s+c.familles.length,0), ns=nSeances();
   app.innerHTML=`<div class="fade">
   <section class="hero">
     <h2>Bouger chaque jour, <em>du fleuve à la forêt</em></h2>
     <p>Des activités courtes, prêtes à l'emploi, pour faire vivre les 30 minutes d'activité physique quotidienne.</p>
     <div class="stats"><span><b>${IDX.length}</b> activités</span><span><b>3</b> cycles</span><span><b>${nf}</b> familles</span></div>
-    <div class="btns"><a class="btn btn-main" href="#/hasard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Une idée au hasard</a></div>
+    <div class="btns"><a class="btn btn-main" href="#/hasard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Une idée au hasard</a><a class="btn btn-ghost" href="#/suivi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Mon suivi${ns?` · ${ns}`:''}</a></div>
     <svg class="deco" viewBox="0 0 150 120" aria-hidden="true"><path d="M150 120H0c10-30 40-50 75-50s60 18 75 50z" fill="#DFEBD6"/><path d="M150 120H40c8-18 30-30 55-30s45 10 55 30z" fill="#BFE0DA"/>${fig(96,86,'run','#C0582F',.62).replace('stroke-width="3.4"','stroke-width="4"')}<circle cx="124" cy="30" r="12" fill="#F2C14E"/></svg>
   </section>
   <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Chercher un jeu, du matériel…" autocomplete="off"></div>
@@ -387,10 +464,24 @@ function search(v){
   const r=IDX.filter(x=>norm([x.a.titre,x.a.deroulement,x.a.materiel,x.f.nom,x.f.type].join(' ')).includes(nv));
   res.innerHTML=`<div class="lab">${r.length} résultat${r.length>1?'s':''}</div>`+(r.length?r.slice(0,40).map(x=>row(x,true)).join(''):`<div class="empty">Rien trouvé pour « ${ESC(v)} »</div>`);
 }
-function row(x,showCycle){
-  const col=CYCOL[x.c.id][0];
-  return `<a class="act" href="#/a/${x.f.id}/${x.i}" style="--acc:${col}"><div class="th">${render(x.a.schema)}</div><div class="tx"><h4>${ESC(x.a.titre)}</h4><div class="meta"><span><b>${x.a.duree} min</b></span><span>${ESC(x.a.lieu)}</span>${showCycle?`<span>${ESC(x.c.nom)}</span>`:''}</div></div></a>`;
+function rowInner(x,showCycle){
+  const s=sGet(x.f.id,x.i);
+  const sv=s.d.length?`<span class="ok">${CHK}${s.d.length>1?s.d.length+' fois':'fait'}</span>`:'';
+  return `<div class="th">${render(x.a.schema)}</div><div class="tx"><h4>${ESC(x.a.titre)}</h4><div class="meta"><span><b>${x.a.duree} min</b></span><span>${ESC(x.a.lieu)}</span>${showCycle?`<span>${ESC(x.c.nom)}</span>`:''}${sv}${s.n?stars(s.n,11):''}</div></div><button class="tick${s.d.includes(today())?' on':''}" title="Marquer comme fait aujourd'hui" aria-label="Marquer comme fait aujourd'hui">${CHK}</button>`;
 }
+function row(x,showCycle){
+  return `<a class="act" href="#/a/${x.f.id}/${x.i}" style="--acc:${CYCOL[x.c.id][0]}" data-f="${x.f.id}" data-i="${x.i}" data-sc="${showCycle?1:''}">${rowInner(x,showCycle)}</a>`;
+}
+app.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('.tick'); if(!t)return;
+  e.preventDefault(); e.stopPropagation();
+  const a=t.closest('.act'), fid=a.dataset.f, i=+a.dataset.i;
+  const o=sGet(fid,i), tt=today(), was=o.d.includes(tt);
+  sPut(fid,i,{d:was?o.d.filter(d=>d!==tt):[...o.d,tt].sort(),n:o.n});
+  const x=IDX.find(y=>y.f.id===fid&&y.i===i);
+  a.innerHTML=rowInner(x,!!a.dataset.sc);
+  toast(was?'Séance retirée':x.a.titre+' : fait le '+dfr(tt)+' ✓');
+},true);
 function cycle(id){
   const c=CYCLES.find(c=>c.id===id); if(!c)return home(); setAcc(id); crumbs([[c.nom,'#/cycle/'+id]]);
   app.innerHTML=`<div class="fade"><div class="ctop"><h2>${ESC(c.nom)}</h2><div class="lv">${ESC(c.niveaux)}</div><p>${ESC(c.intro)}</p>${motif}</div>
@@ -422,8 +513,112 @@ function activite(fid,i){
   <div class="blk"><h5>Déroulement</h5><p>${ESC(a.deroulement)}</p></div>
   <div class="blk"><h5>Règles et consignes</h5>${bul(a.regles)}</div>
   <div class="blk var"><h5>Variantes</h5>${bul(a.variantes)}</div>
+  <div class="blk sv" id="svblk"></div>
   <div class="nav2">${prev?`<a href="#/a/${fid}/${i-1}">← Précédente<b>${ESC(prev.titre)}</b></a>`:'<span style="flex:1"></span>'}${next?`<a class="nx" href="#/a/${fid}/${i+1}">Suivante →<b>${ESC(next.titre)}</b></a>`:''}</div></div>`;
+  svBind(fid,i);
 }
+function svBind(fid,i){
+  const b=$('#svblk'); if(!b)return;
+  const s=sGet(fid,i), t=today(), dj=s.d.includes(t);
+  b.innerHTML=`<h5>Mon suivi</h5>
+  <button class="dbtn${dj?' on':''}" id="svDone">${dj?CHK+'Fait aujourd\'hui':'Marquer comme fait aujourd\'hui'}</button>
+  <div class="rate"><span class="l">Mon avis sur l'activité</span>${stars(s.n,26,1)}</div>
+  <p class="hist">${s.d.length?`Réalisée <b>${s.d.length} fois</b>, la dernière le <b>${dfr(s.d[s.d.length-1])}</b>. <a href="#/suivi">Voir mon suivi</a>`:'Rien d\'enregistré. Ce suivi reste sur ce téléphone et sert à éditer un bilan.'}</p>`;
+  b.querySelector('#svDone').onclick=()=>{
+    const o=sGet(fid,i), tt=today(), was=o.d.includes(tt);
+    sPut(fid,i,{d:was?o.d.filter(d=>d!==tt):[...o.d,tt].sort(),n:o.n});
+    svBind(fid,i); toast(was?'Séance retirée':'Séance du '+dfr(tt)+' enregistrée ✓');
+  };
+  b.querySelectorAll('.stars.ed svg').forEach(sv=>sv.onclick=()=>{
+    const o=sGet(fid,i), n=+sv.dataset.n; sPut(fid,i,{d:o.d,n:o.n===n?0:n}); svBind(fid,i);
+  });
+}
+/* ---------- Page « Mon suivi » + exports ---------- */
+let per='all', armed=false;
+const PERL={all:'depuis le début',30:'sur les 30 derniers jours',7:'sur les 7 derniers jours'};
+function svRows(){
+  const out=[];
+  for(const k in SUIVI){
+    const p=k.split('#'), x=IDX.find(y=>y.f.id===p[0]&&y.i===+p[1]); if(!x)continue;
+    (SUIVI[k].d||[]).forEach(d=>out.push({d,x,n:SUIVI[k].n||0}));
+  }
+  const lim=per==='all'?'':dayBack(+per);
+  return out.filter(r=>!lim||r.d>=lim).sort((a,b)=>b.d.localeCompare(a.d)||a.x.a.titre.localeCompare(b.x.a.titre));
+}
+function suivi(){
+  setAcc(); crumbs([['Mon suivi','#/suivi']]); armed=false;
+  const rows=svRows(), cls=localStorage.getItem(CKEY)||'';
+  const uniq=[...new Set(rows.map(r=>r.x.f.id+'#'+r.x.i))];
+  const mins=rows.reduce((s,r)=>s+(+r.x.a.duree||0),0);
+  const rated=uniq.map(k=>(SUIVI[k]||{}).n||0).filter(n=>n>0);
+  const moy=rated.length?(rated.reduce((a,b)=>a+b,0)/rated.length):0;
+  const h=Math.floor(mins/60), m=mins%60;
+  app.innerHTML=`<div class="fade">
+  <div class="prt"><h1>Suivi des 30 minutes d'activité physique quotidienne</h1>
+  <p>${cls?ESC(cls)+' — ':''}Relevé ${PERL[per]}, édité le ${dfr(today())} — Circonscription du Maroni</p></div>
+  <h2 class="dt noprint">Mon suivi</h2>
+  <div class="kpi">
+    <div><b>${rows.length}</b><span>séances réalisées</span></div>
+    <div><b>${uniq.length}</b><span>activités différentes</span></div>
+    <div><b>${h?h+' h '+(m<10?'0':'')+m:mins+' min'}</b><span>temps cumulé</span></div>
+    <div><b>${moy?moy.toFixed(1).replace('.',',')+'/5':'—'}</b><span>note moyenne</span></div>
+  </div>
+  <div class="filt noprint">${[['all','Tout'],['30','30 jours'],['7','7 jours']].map(([k,l])=>`<button data-p="${k}" class="${per===k?'on':''}">${l}</button>`).join('')}</div>
+  ${rows.length?`<table class="sv2"><thead><tr><th>Date</th><th>Activité</th><th style="text-align:right">Durée</th><th style="text-align:right">Avis</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td class="d">${dfr(r.d)}</td><td>${ESC(r.x.a.titre)}<small>${ESC(r.x.f.nom)} · ${ESC(r.x.c.nom)}</small></td><td class="n">${r.x.a.duree} min</td><td class="n">${r.n?stars(r.n,12):'<span style="color:#B5AEA2">—</span>'}</td></tr>`).join('')}
+  </tbody></table>`:`<div class="empty">Aucune séance enregistrée ${PERL[per]}.<br><br>Ouvrez une activité, puis touchez <b>« Marquer comme fait aujourd'hui »</b>.</div>`}
+  <div class="sign"><div><b></b>Enseignant — nom et signature</div><div><b></b>Visa du directeur ou de la directrice</div></div>
+  <div class="cls noprint" style="margin-top:18px"><label for="cl">École / classe (pour l'export)</label><input id="cl" type="text" value="${ESC(cls)}" placeholder="Ex. CE2 — école Apaguy, Apatou" autocomplete="off"></div>
+  <div class="xbtn noprint">
+    <button class="btn btn-ghost" id="xcsv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13l6 6M15 13l-6 6"/></svg>Tableau Excel</button>
+    <button class="btn btn-main" id="xpdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6 9V2h12v7M6 18H4v-6h16v6h-2M6 14h12v8H6z"/></svg>PDF / imprimer</button>
+  </div>
+  <div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+    <button class="lnk" id="xcopy">Copier le tableau</button>
+    <button class="lnk dgr" id="xdel">Effacer tout mon suivi</button>
+  </div>
+  <div class="blk noprint" style="margin-top:16px"><h5>À savoir</h5><ul>
+  <li>Ce suivi est enregistré <b>sur cet appareil uniquement</b> : il n'est envoyé nulle part et chaque enseignant a le sien.</li>
+  <li>Le <b>tableau Excel</b> s'ouvre dans Excel, Calc ou Google Sheets. Le <b>PDF</b> s'obtient en choisissant « Enregistrer au format PDF » dans la fenêtre d'impression.</li>
+  <li>Désinstaller l'appli ou effacer les données du navigateur supprime le suivi : exportez-le de temps en temps.</li>
+  </ul></div></div>`;
+  app.querySelectorAll('.filt button').forEach(b=>b.onclick=()=>{per=b.dataset.p;suivi();});
+  const ci=$('#cl'); ci.onchange=ci.onblur=()=>{try{localStorage.setItem(CKEY,ci.value.trim())}catch(e){}};
+  $('#xcsv').onclick=()=>expFile(rows);
+  $('#xpdf').onclick=()=>{if(ci.value.trim()!==cls){try{localStorage.setItem(CKEY,ci.value.trim())}catch(e){} suivi(); setTimeout(()=>print(),120);} else print();};
+  $('#xcopy').onclick=()=>{const t=tabl(rows);
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Tableau copié : collez-le dans Excel ✓')).catch(()=>toast('Copie refusée par le navigateur'));};
+  $('#xdel').onclick=e=>{ if(!armed){armed=true;e.target.textContent='Confirmer : tout effacer ?';return;}
+    SUIVI={}; sSave(); toast('Suivi effacé'); suivi(); };
+}
+function expCols(rows){
+  const cls=localStorage.getItem(CKEY)||'';
+  const head=['Date','Cycle','Famille','Activité','Durée (min)','Lieu','Note sur 5','École / classe'];
+  return [head].concat(rows.map(r=>[dfr(r.d),r.x.c.nom,r.x.f.nom,r.x.a.titre,r.x.a.duree,r.x.a.lieu,r.n||'',cls]));
+}
+const tabl=rows=>expCols(rows).map(l=>l.join('\t')).join('\r\n');
+function expFile(rows){
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const csv='﻿'+expCols(rows).map(l=>l.map(q).join(';')).join('\r\n');
+  const cls=(localStorage.getItem(CKEY)||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,28);
+  const name='suivi-apq'+(cls?'-'+cls:'')+'-'+today()+'.csv';
+  const type='text/csv;charset=utf-8';
+  try{
+    const f=new File([csv],name,{type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],title:name}).catch(()=>dl(name,csv,type)); return;
+    }
+  }catch(e){}
+  dl(name,csv,type);
+}
+function dl(name,txt,type){
+  try{
+    const u=URL.createObjectURL(new Blob([txt],{type})), a=document.createElement('a');
+    a.href=u; a.download=name; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4000); toast('Fichier '+name+' enregistré ✓');
+  }catch(e){ toast('Téléchargement impossible : utilisez « Copier le tableau »'); }
+}
+
 let deferred=null, plat=/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':'android';
 function installer(){
   setAcc(); crumbs([['Installer','#/installer']]);
@@ -447,6 +642,7 @@ function route(){
     case 'f':famille(h[1]);break;
     case 'a':activite(h[1],h[2]);break;
     case 'installer':installer();break;
+    case 'suivi':suivi();break;
     case 'hasard':{const x=IDX[Math.floor(Math.random()*IDX.length)];location.replace(`#/a/${x.f.id}/${x.i}`);return;}
     default:home();
   }
@@ -454,6 +650,7 @@ function route(){
 }
 $('#back').onclick=()=>{ if(history.length>1)history.back(); else location.hash='#/'; };
 addEventListener('hashchange',route); route();
+addEventListener('storage',e=>{ if(e.key!==SKEY)return; try{SUIVI=JSON.parse(e.newValue)||{}}catch(x){SUIVI={}} route(); });
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500);}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});

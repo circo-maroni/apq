@@ -11,6 +11,10 @@
   "theme_color": "#1D3B2C",
   "lang": "fr",
   "categories": ["education", "sports"],
+  "shortcuts": [
+    { "name": "Une idée au hasard", "url": "./#/hasard", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mon suivi", "url": "./#/suivi", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

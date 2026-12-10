@@ -3,7 +3,7 @@
      => une modification publiée sur GitHub arrive automatiquement sur les téléphones.
    - Icônes et polices : copie locale d'abord (rapide, hors ligne).
    Changer VERSION seulement si on modifie ce fichier sw.js lui-même. */
-const VERSION = 'apq-v2';
+const VERSION = 'apq-v3';
 const CORE = ['./', './index.html', './data.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
