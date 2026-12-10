@@ -1,35 +1,19 @@
 {
-  "name": "30' APQ Maroni — Activités Physiques Quotidiennes",
+  "name": "30′ APQ — Circonscription du Maroni",
   "short_name": "APQ Maroni",
-  "description": "Répertoire complet d'activités physiques quotidiennes pour les écoles de la Circonscription du Maroni",
-  "start_url": "/apq/",
-  "scope": "/apq/",
+  "description": "Activités physiques quotidiennes pour les écoles du Maroni",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1E293B",
-  "theme_color": "#1E293B",
+  "background_color": "#1D3B2C",
+  "theme_color": "#1D3B2C",
   "lang": "fr",
-  "categories": ["education", "health"],
+  "categories": ["education", "sports"],
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "form_factor": "narrow"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

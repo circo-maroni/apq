@@ -1,42 +1,35 @@
-const CACHE_NAME = 'apq-maroni-v1';
-const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Source+Sans+3:wght@400;500;600;700&display=swap'
-];
+/* Service worker APQ Maroni
+   - Pages et contenu (index.html, data.js) : réseau d'abord, copie locale si pas de réseau.
+     => une modification publiée sur GitHub arrive automatiquement sur les téléphones.
+   - Icônes et polices : copie locale d'abord (rapide, hors ligne).
+   Changer VERSION seulement si on modifie ce fichier sw.js lui-même. */
+const VERSION = 'apq-v2';
+const CORE = ['./', './index.html', './data.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())
-  );
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
-
-self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-      return fetch(event.request).then(response => {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
-        }
-        return response;
-      }).catch(() => {
-        if (event.request.destination === 'document') {
-          return caches.match('./index.html');
-        }
-      });
-    })
-  );
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  const contenu = req.mode === 'navigate' || /\.(html|js|json)$/.test(url.pathname) || url.pathname.endsWith('/');
+  if (url.origin === location.origin && contenu) {
+    e.respondWith(
+      fetch(req, { cache: 'no-cache' }).then(r => {
+        const copie = r.clone(); caches.open(VERSION).then(c => c.put(req, copie)); return r;
+      }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./index.html')))
+    );
+  } else {
+    e.respondWith(
+      caches.match(req).then(r => r || fetch(req).then(res => {
+        if (res.ok || res.type === 'opaque') { const copie = res.clone(); caches.open(VERSION).then(c => c.put(req, copie)); }
+        return res;
+      }))
+    );
+  }
 });
